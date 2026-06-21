@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Sana Özel ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+h1{margin-top:30px;}
+
+.kart{
+background:rgba(255,255,255,0.15);
+margin:20px auto;
+padding:20px;
+width:85%;
+border-radius:20px;
+backdrop-filter:blur(10px);
+}
+
+img{
+width:200px;
+border-radius:15px;
+margin:5px;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:15px;
+font-size:16px;
+background:white;
+color:#ff4d6d;
+cursor:pointer;
+margin-top:10px;
+}
+
+.heart{
+position:fixed;
+top:-20px;
+font-size:20px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(0);}
+100%{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>❤️ İyi ki Varsın ❤️</h1>
+
+<div class="kart">
+<h2>💌 Mesaj</h2>
+<p>
+Sen hayatıma girdiğinden beri her şey daha güzel.<br>
+İyi ki varsın ❤️
+</p>
+</div>
+
+<div class="kart">
+<h2>📸 Fotoğraflarımız</h2>
+
+<img src="https://via.placeholder.com/200">
+<img src="https://via.placeholder.com/200">
+<img src="https://via.placeholder.com/200">
+
+</div>
+
+<div class="kart">
+<h2>⏳ Birlikte geçen süre</h2>
+<p id="zaman"></p>
+</div>
+
+<div class="kart">
+<h2>💍</h2>
+<button onclick="alert('Seni çok seviyorum ❤️')">
+Benimle sonsuza kadar olur musun?
+</button>
+</div>
+
+<script>
+let baslangic = new Date("2025-01-01");
+
+setInterval(()=>{
+let simdi = new Date();
+let fark = simdi - baslangic;
+
+let gun = Math.floor(fark/(1000*60*60*24));
+
+document.getElementById("zaman").innerText =
+gun + " gündür birlikteyiz ❤️";
+},1000);
+
+for(let i=0;i<30;i++){
+let heart = document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"%";
+heart.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
